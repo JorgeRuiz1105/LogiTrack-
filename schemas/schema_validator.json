@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Validador de tabla CASSANDRA",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "table_name": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$",
+        "_comment": "Expresión regular para validar el tipico formato de nombre de Cassandra"
+      },
+      "columns": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "enum": ["uuid", "text", "date", "timestamp", "int", "boolean", "blob"]
+        },
+        "minProperties": 1
+      },
+      "primary_key": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "PK simple: un solo campo como partition key"
+          },
+          {
+            "type": "array",
+            "minItems": 2,
+            "items": { "type": "string" },
+            "description": "PK compuesta: [partition_key, clustering_key1, ...]"
+          }
+        ]
+      }
+    },
+    "required": ["table_name", "columns", "primary_key"]
+  },
+  "minItems": 1
+}

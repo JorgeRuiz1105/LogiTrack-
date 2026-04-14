@@ -1,0 +1,26 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+venv2/
+.venv2/
+env2/
+
+# PyCharm settings
+.idea/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Distribution
+dist/
+build/
+*.egg-info/
